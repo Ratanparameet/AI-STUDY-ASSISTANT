@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "destination": "/ai study frn/frontend/index.html" },
+    { "source": "/(.*)", "destination": "/ai study frn/frontend/$1" }
+  ]
+}
