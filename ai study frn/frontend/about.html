@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About AI Study Assistant - Understanding the machine learning system, architecture, and technology stack.">
+    <title>About - AI Study Assistant</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Inline script to prevent theme flash on load -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" id="navLogoLink">
+                <img src="images/logo.png" alt="AI Study Assistant Logo" id="navLogoImg">
+                <span class="text-gradient">AI Study Assistant</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation" id="navbarTogglerBtn">
+                <span class="fa-solid fa-bars text-primary"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html" id="navHomeLink"><i class="fa-solid fa-house me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html" id="navAboutLink"><i class="fa-solid fa-circle-info me-1"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="history.html" id="navHistoryLink"><i class="fa-solid fa-clock-rotate-left me-1"></i> History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html" id="navContactLink"><i class="fa-solid fa-envelope me-1"></i> Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" title="Toggle Dark/Light Mode">
+                            <i class="fa-solid fa-moon" id="themeToggleIcon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container my-5 fade-in">
+        
+        <!-- Page Header -->
+        <header class="page-header mb-5">
+            <h1 class="display-5 fw-bold mb-2">About the Project</h1>
+            <p class="text-secondary lead mx-auto" style="max-width: 700px;">Under the hood of the AI Study Assistant: architecture, machine learning pipeline, and project specifications.</p>
+        </header>
+
+        <!-- Project Overview Section -->
+        <section class="row align-items-center mb-5">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="glass-card">
+                    <h2 class="mb-3 text-gradient"><i class="fa-solid fa-graduation-cap me-2"></i>Study Assistant Goals</h2>
+                    <p>
+                        The <strong>AI Study Assistant</strong> is a machine learning-driven web application designed to optimize student preparation. By evaluating exam-style or technical questions, the platform acts as an automated parser that estimates complexity, links topics together, and helps students find correct, concise descriptions.
+                    </p>
+                    <p>
+                        This dashboard serves as the responsive visual frontend, communicating with a backend API (FastAPI) to submit natural language queries and return structured meta-predictions including domain context, keyword maps, explanations, and model confidence scores.
+                    </p>
+                    <div class="mt-4">
+                        <span class="tech-tag">Natural Language Processing</span>
+                        <span class="tech-tag">Difficulty Scoring</span>
+                        <span class="tech-tag">Engineering Portfolio</span>
+                        <span class="tech-tag">Interactive Analytics</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <!-- Inline System Architecture Representation SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 350" width="100%" height="auto" class="glass-card p-2" id="aboutSvgArch">
+                    <defs>
+                        <linearGradient id="rectGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4f46e5" />
+                            <stop offset="100%" stop-color="#00d2ff" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Titles -->
+                    <text x="250" y="30" fill="var(--text-primary)" font-family="'Outfit', sans-serif" font-size="14" font-weight="bold" text-anchor="middle">SYSTEM ARCHITECTURE PIPELINE</text>
+                    
+                    <!-- Nodes Block -->
+                    <!-- Input Box -->
+                    <rect x="30" y="70" width="120" height="50" rx="8" fill="url(#rectGrad)" />
+                    <text x="90" y="100" fill="#ffffff" font-family="'Inter', sans-serif" font-size="11" font-weight="bold" text-anchor="middle">User Question Input</text>
+                    
+                    <!-- Arrow 1 -->
+                    <path d="M150,95 L190,95" stroke="var(--text-secondary)" stroke-width="2" marker-end="url(#arrow)" />
+                    <text x="170" y="85" fill="var(--text-secondary)" font-family="'Inter', sans-serif" font-size="9" text-anchor="middle">HTTP POST</text>
+                    
+                    <!-- FastAPI Box -->
+                    <rect x="200" y="70" width="120" height="50" rx="8" fill="#10b981" />
+                    <text x="260" y="100" fill="#ffffff" font-family="'Inter', sans-serif" font-size="11" font-weight="bold" text-anchor="middle">FastAPI Backend</text>
+                    
+                    <!-- Arrow 2 -->
+                    <path d="M260,120 L260,165" stroke="var(--text-secondary)" stroke-width="2" />
+                    <text x="280" y="145" fill="var(--text-secondary)" font-family="'Inter', sans-serif" font-size="9">JSON Payloads</text>
+                    
+                    <!-- ML Model Box -->
+                    <rect x="200" y="175" width="120" height="50" rx="8" fill="#7c3aed" />
+                    <text x="260" y="205" fill="#ffffff" font-family="'Inter', sans-serif" font-size="11" font-weight="bold" text-anchor="middle">NLP ML Model</text>
+                    
+                    <!-- Arrow 3 -->
+                    <path d="M200,200 L110,200 L110,240" stroke="var(--text-secondary)" stroke-width="2" />
+                    <text x="140" y="225" fill="var(--text-secondary)" font-family="'Inter', sans-serif" font-size="9" text-anchor="middle">Response</text>
+                    
+                    <!-- Frontend UI Dashboard Box -->
+                    <rect x="50" y="250" width="120" height="50" rx="8" fill="#3b82f6" />
+                    <text x="110" y="280" fill="#ffffff" font-family="'Inter', sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Glassmorphic UI</text>
+                    
+                    <!-- Local Storage Box -->
+                    <rect x="330" y="250" width="120" height="50" rx="8" fill="#f59e0b" />
+                    <text x="390" y="280" fill="#ffffff" font-family="'Inter', sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Local Storage logs</text>
+                    
+                    <!-- Arrow 4 (UI to localStorage) -->
+                    <path d="M170,275 L320,275" stroke="var(--text-secondary)" stroke-width="2" stroke-dasharray="3,3" />
+                    <text x="245" y="265" fill="var(--text-secondary)" font-family="'Inter', sans-serif" font-size="9" text-anchor="middle">Session persistence</text>
+
+                    <!-- Markers -->
+                    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-secondary)" />
+                    </marker>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Technical Pipeline & ML Details -->
+        <section class="row mb-5">
+            <div class="col-12">
+                <div class="glass-card">
+                    <h3 class="mb-4 text-gradient"><i class="fa-solid fa-brain me-2"></i>Machine Learning Model Implementation</h3>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="timeline-item">
+                                <h5>1. Question Preprocessing</h5>
+                                <p class="text-secondary small">
+                                    Raw text inputted is tokenized, stripped of stop-words, and normalized using techniques like TF-IDF vectorization or Word Embeddings.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="timeline-item">
+                                <h5>2. Feature Classification</h5>
+                                <p class="text-secondary small">
+                                    A supervised classification model (e.g. Support Vector Classifier or fine-tuned DistilBERT) predicts the target difficulty (Easy, Medium, Hard) and groups it under relevant subject categories.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="timeline-item">
+                                <h5>3. Concept Mapping</h5>
+                                <p class="text-secondary small">
+                                    Named Entity Recognition (NER) and rule-based key concept dictionaries map the text to standard syllabus chapters and topics, drawing answers directly.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack Description -->
+        <section class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="glass-card h-100">
+                    <h4 class="mb-3 text-gradient"><i class="fa-solid fa-code me-2"></i>Frontend Stack</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fa-solid fa-check text-primary me-2"></i> <strong>HTML5 &amp; CSS3:</strong> Modern structure, glassmorphic filters, CSS-variable dark theme.</li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-primary me-2"></i> <strong>Bootstrap 5:</strong> Fluid responsive columns, buttons, and navigation elements.</li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-primary me-2"></i> <strong>Vanilla JS:</strong> Core DOM manipulation, responsive charts syncing, CSV building, FastAPI fetching.</li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-primary me-2"></i> <strong>Chart.js:</strong> Dynamic rendering of query records (Difficulty &amp; Subject charts).</li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-primary me-2"></i> <strong>Font Awesome:</strong> Standard dashboard symbols.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="glass-card h-100">
+                    <h4 class="mb-3 text-gradient"><i class="fa-solid fa-server me-2"></i>Backend Framework</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fa-solid fa-check text-primary me-2"></i> <strong>FastAPI:</strong> Lightweight high-performance asynchronous REST API.</li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-primary me-2"></i> <strong>Uvicorn:</strong> Dynamic ASGI web server hosting the classifier.</li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-primary me-2"></i> <strong>Python ML Libraries:</strong> Scikit-learn, Pandas, NLTK (or Hugging Face transformers for deep learning).</li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-primary me-2"></i> <strong>CORS Middleware:</strong> Configured on FastAPI to accept connection requests from this client frontend origin.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scroll To Top Button -->
+    <button class="scroll-to-top" id="scrollTopBtn" title="Scroll To Top" aria-label="Scroll to Top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-6 text-center text-md-start">
+                    <h5>AI Study Assistant</h5>
+                    <p class="mb-0 text-secondary" style="max-width: 450px;">
+                        A professional machine learning dashboard developed as a practical study helper. The platform analyzes complex technical texts, returns difficulty ratings, extracts chapters, and maps solutions instantly.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <h5>Connect With Me</h5>
+                    <p class="small text-secondary mb-3">Portfolio, code repositories, and engineering updates.</p>
+                    <div class="social-links d-flex justify-content-center justify-content-md-end mb-3">
+                        <a href="https://github.com" target="_blank" aria-label="GitHub Developer Profile" id="gitHubLink"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn Professional Profile" id="linkedInLink"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="mailto:contact@aistudyassistant.com" aria-label="Contact Email" id="emailLink"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-3 opacity-10">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    <span class="small text-secondary">&copy; 2026 AI Study Assistant Project. All rights reserved.</span>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <span class="small text-secondary">Designed for Final Year Engineering Portfolio.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Core Application Logic Script -->
+    <script src="js/app.js"></script>
+</body>
+</html>

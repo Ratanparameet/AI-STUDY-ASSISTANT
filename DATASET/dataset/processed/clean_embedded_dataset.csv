@@ -1,0 +1,91 @@
+Question,Subject,Chapter,Years_Appeared,Frequency,Average_Marks,Difficulty,Priority
+"Define and classify Embedded Systems, and list examples of such systems.",Embedded Systems,1. Introduction to Embedded Systems,"Summer 2022, Winter 2022, Winter 2023, Summer 2024, Winter 2024, Summer 2025",6,3.33,Easy,High
+Describe the components of an Embedded System.,Embedded Systems,1. Introduction to Embedded Systems,Winter 2024,1,4.0,Easy,Low
+Describe the skills required for an embedded system designer.,Embedded Systems,1. Introduction to Embedded Systems,"Winter 2021, Summer 2022, Summer 2023, Summer 2025",4,4.25,Easy,High
+"Describe an embedded processor as GPP, ASIP and Single purpose processor.",Embedded Systems,1. Introduction to Embedded Systems,"Winter 2021, Summer 2023",2,5.5,Medium,Medium
+List down the components available on SoC and describe them with a neat diagram.,Embedded Systems,1. Introduction to Embedded Systems,Winter 2021,1,7.0,Medium,Low
+Describe the use of FPGA and SoC to design Embedded system.,Embedded Systems,1. Introduction to Embedded Systems,Winter 2025,1,4.0,Medium,Low
+Discuss the design process in embedded systems with examples.,Embedded Systems,1. Introduction to Embedded Systems,Winter 2024,1,7.0,Medium,Low
+Describe criteria to choose microcontroller for designing embedded system.,Embedded Systems,1. Introduction to Embedded Systems,Winter 2025,1,3.0,Easy,Low
+“Increasing the frequency of an embedded system increases the power dissipation” Justify the statement.,Embedded Systems,1. Introduction to Embedded Systems,Winter 2021,1,3.0,Medium,Low
+Give classification of Embedded systems.,Embedded Systems,1. Introduction to Embedded Systems,Summer 2024,1,3.0,Easy,Low
+"Describe Watchdog Timer, Real Time Clock (RTC) and Brown Out Reset (BOR) with examples.",Embedded Systems,2. Device and Communication Buses,"Winter 2021, Summer 2022, Winter 2022, Winter 2023, Summer 2025, Summer 2025, Winter 2025",7,4.14,Medium,High
+"Compare Wi-Fi, Bluetooth and Zigbee protocols and their features in wireless/mobile communication.",Embedded Systems,2. Device and Communication Buses,"Winter 2021, Summer 2022, Winter 2022, Summer 2023, Winter 2023, Summer 2024, Summer 2024, Winter 2024, Summer 2025",9,5.78,Medium,High
+"Compare the advantages and disadvantages of data transfers using serial and parallel ports, and describe SPI protocol.",Embedded Systems,2. Device and Communication Buses,"Summer 2022, Winter 2022",2,5.5,Medium,Medium
+"Differentiate between serial and parallel communication, and explain USART protocol in brief.",Embedded Systems,2. Device and Communication Buses,"Summer 2023, Winter 2023, Winter 2024, Winter 2025",4,4.25,Medium,High
+List the features associated with AHB and ASB Buses.,Embedded Systems,2. Device and Communication Buses,Summer 2023,1,4.0,Medium,Low
+Explain I2C and CAN bus protocols in brief.,Embedded Systems,2. Device and Communication Buses,"Summer 2023, Winter 2023, Winter 2023, Winter 2025, Winter 2025",5,7.0,Medium,High
+Explain UART protocol in Serial Communication.,Embedded Systems,2. Device and Communication Buses,Winter 2021,1,4.0,Medium,Low
+Explain USB Protocol in detail.,Embedded Systems,2. Device and Communication Buses,Summer 2024,1,7.0,Medium,Low
+Explain the working of the Secure Digital Input Output (SDIO) protocol.,Embedded Systems,2. Device and Communication Buses,Summer 2025,1,7.0,Medium,Low
+Explain the working of Spy-Bi-Wire serial communication protocol.,Embedded Systems,2. Device and Communication Buses,Summer 2025,1,7.0,Medium,Low
+Discuss the features and applications of Parallel Communication protocols.,Embedded Systems,2. Device and Communication Buses,Winter 2024,1,7.0,Medium,Low
+Explain the role of Timer and Counting Devices in embedded systems.,Embedded Systems,2. Device and Communication Buses,Winter 2024,1,3.0,Medium,Low
+Describe AMBA protocol and its variants.,Embedded Systems,2. Device and Communication Buses,Winter 2025,1,7.0,Medium,Low
+Describe the busy wait approach and interrupt mechanism for accessing I/O.,Embedded Systems,3. Device Drivers and Interrupt Services Mechanism,"Summer 2022, Summer 2022, Winter 2023",3,3.0,Easy,High
+Describe Direct Memory Access (DMA) and the operation of a DMA controller.,Embedded Systems,3. Device Drivers and Interrupt Services Mechanism,"Winter 2021, Summer 2022, Winter 2022, Winter 2023, Winter 2024, Summer 2025, Winter 2025",7,5.29,Medium,High
+Explain different types of interrupt sources.,Embedded Systems,3. Device Drivers and Interrupt Services Mechanism,Summer 2023,1,3.0,Easy,Low
+Explain the concept of Interrupt Service Routine (ISR).,Embedded Systems,3. Device Drivers and Interrupt Services Mechanism,"Winter 2022, Winter 2024, Summer 2025",3,3.67,Easy,High
+What is a Device Driver and explain the role of interrupts in device driver programming.,Embedded Systems,3. Device Drivers and Interrupt Services Mechanism,"Winter 2021, Winter 2022, Summer 2023, Winter 2023, Summer 2024, Winter 2024, Winter 2025",7,5.71,Medium,High
+List down the steps executed before handling an Interrupt in an embedded system.,Embedded Systems,3. Device Drivers and Interrupt Services Mechanism,"Winter 2021, Summer 2024",2,3.0,Medium,Medium
+Differentiate between Function and ISR.,Embedded Systems,3. Device Drivers and Interrupt Services Mechanism,Winter 2021,1,3.0,Easy,Low
+Describe the classification of processor interrupt service mechanisms.,Embedded Systems,3. Device Drivers and Interrupt Services Mechanism,Winter 2024,1,7.0,Medium,Low
+Discuss the context-switching mechanism in the presence of multiple interrupts.,Embedded Systems,3. Device Drivers and Interrupt Services Mechanism,"Winter 2024, Summer 2025",2,5.0,Medium,High
+Define Interrupt Deadline. How does an embedded software designer solve the interrupt deadline problem?,Embedded Systems,3. Device Drivers and Interrupt Services Mechanism,Winter 2025,1,3.0,Medium,Low
+Enumerate various I/O types of an embedded system and explain them with examples.,Embedded Systems,3. Device Drivers and Interrupt Services Mechanism,Winter 2021,1,7.0,Medium,Low
+"Explain Interrupt Latency and Interrupt Service Deadline, and describe the parameters governing their values.",Embedded Systems,3. Device Drivers and Interrupt Services Mechanism,"Winter 2021, Winter 2022, Summer 2023, Winter 2023, Summer 2024, Winter 2024, Winter 2025",7,3.86,Medium,High
+Differentiate between Process and Thread.,Embedded Systems,4. Inter-process Communication,"Summer 2022, Winter 2023, Summer 2024",3,4.0,Easy,High
+"Compare process, task and thread with an appropriate example.",Embedded Systems,4. Inter-process Communication,"Winter 2022, Summer 2023",2,7.0,Medium,High
+"Differentiate between a Task, a Function and an Interrupt Service Routine.",Embedded Systems,4. Inter-process Communication,Winter 2022,1,4.0,Easy,Low
+Describe the shared data problem with an example and its solutions.,Embedded Systems,4. Inter-process Communication,"Summer 2022, Winter 2022, Winter 2023, Winter 2024",4,5.0,Medium,High
+"Describe Mailbox, Pipe, Socket, and RPC functions used for Inter-Process Communication (IPC).",Embedded Systems,4. Inter-process Communication,"Summer 2022, Summer 2023, Summer 2024, Winter 2024, Winter 2024, Winter 2025",6,4.83,Medium,High
+"Describe priority inversion and deadlock conditions, and how to solve these issues.",Embedded Systems,4. Inter-process Communication,"Summer 2022, Winter 2023, Winter 2025",3,7.0,Medium,High
+What is a Semaphore? Explain where it can be utilized along with its advantages and disadvantages.,Embedded Systems,4. Inter-process Communication,"Winter 2021, Winter 2022, Summer 2023, Summer 2024, Winter 2024, Summer 2025, Winter 2025",7,5.14,Medium,High
+Differentiate between Binary Semaphore and Mutex.,Embedded Systems,4. Inter-process Communication,"Summer 2022, Winter 2022, Winter 2023, Summer 2025",4,4.75,Easy,High
+Define Process Control Block (PCB) and list the data fields included in it.,Embedded Systems,4. Inter-process Communication,"Winter 2021, Summer 2022, Summer 2023",3,3.33,Easy,High
+Describe Critical Section and how to achieve this functionality in programming.,Embedded Systems,4. Inter-process Communication,Summer 2022,1,4.0,Medium,Low
+What is Inter-Process Communication (IPC)? List down and explain methods of IPC in brief.,Embedded Systems,4. Inter-process Communication,"Winter 2021, Summer 2024, Summer 2025",3,5.0,Medium,High
+Discuss the role of signal functions in process communication.,Embedded Systems,4. Inter-process Communication,Winter 2024,1,7.0,Medium,Low
+"Describe Lock, Unlock and Spin-lock mechanisms used for Inter-Process Communication.",Embedded Systems,4. Inter-process Communication,Winter 2025,1,7.0,Medium,Low
+Compare the characteristics of tasks and ISRs.,Embedded Systems,4. Inter-process Communication,Winter 2024,1,7.0,Medium,Low
+Differentiate between Multiprocessing and Multithreading.,Embedded Systems,4. Inter-process Communication,Summer 2025,1,7.0,Medium,Low
+Define RTOS. Enlist types of RTOS with examples.,Embedded Systems,5. Introduction to OS and Real Time Operating System,"Winter 2021, Summer 2022, Summer 2023, Winter 2023, Winter 2025",5,3.4,Easy,High
+Define and explain different Benchmarking parameters for an RTOS.,Embedded Systems,5. Introduction to OS and Real Time Operating System,"Summer 2023, Summer 2025",2,4.0,Medium,Medium
+Describe the differences between Hard Real Time and Soft Real Time System with examples.,Embedded Systems,5. Introduction to OS and Real Time Operating System,"Winter 2022, Summer 2023",2,3.5,Easy,High
+Write down the key features and services of an Operating System.,Embedded Systems,5. Introduction to OS and Real Time Operating System,"Summer 2024, Winter 2024, Summer 2025",3,3.0,Easy,High
+Write down advantages and disadvantages of RTOS.,Embedded Systems,5. Introduction to OS and Real Time Operating System,Summer 2024,1,4.0,Easy,Low
+Describe memory and file management in RTOS.,Embedded Systems,5. Introduction to OS and Real Time Operating System,"Winter 2021, Winter 2022, Winter 2022, Summer 2023",4,6.25,Medium,High
+Explain task scheduling in RTOS.,Embedded Systems,5. Introduction to OS and Real Time Operating System,Winter 2021,1,4.0,Medium,Low
+What do you understand by Interrupt Service Thread? Explain its usage with an example in RTOS based systems.,Embedded Systems,5. Introduction to OS and Real Time Operating System,Winter 2022,1,4.0,Medium,Low
+List down the services provided by RTOS.,Embedded Systems,5. Introduction to OS and Real Time Operating System,"Winter 2021, Summer 2024",2,3.0,Easy,Medium
+Describe the Earliest Deadline First (EDF) mechanism with an example.,Embedded Systems,6. Software architectures and Real Time Task Scheduling,"Summer 2022, Winter 2023, Summer 2024, Summer 2025, Winter 2025",5,4.2,Medium,High
+Describe the Round-robin with interrupt mechanism for embedded software.,Embedded Systems,6. Software architectures and Real Time Task Scheduling,"Summer 2022, Winter 2023, Summer 2024, Summer 2025",4,6.0,Medium,High
+Describe and compare co-operative and pre-emptive scheduling mechanisms.,Embedded Systems,6. Software architectures and Real Time Task Scheduling,"Summer 2022, Summer 2023, Winter 2023, Winter 2023, Summer 2024, Winter 2024, Winter 2025",7,4.29,Medium,High
+Explain process context switching and thread context switching in detail.,Embedded Systems,6. Software architectures and Real Time Task Scheduling,Summer 2023,1,7.0,Medium,Low
+Differentiate between Clock-driven and Event-driven Scheduling.,Embedded Systems,6. Software architectures and Real Time Task Scheduling,"Summer 2024, Winter 2024, Summer 2025",3,5.0,Medium,High
+Write down various types of states of tasks and explain them.,Embedded Systems,6. Software architectures and Real Time Task Scheduling,Summer 2024,1,7.0,Medium,Low
+Explain Rate-monotonic scheduling.,Embedded Systems,6. Software architectures and Real Time Task Scheduling,"Winter 2024, Summer 2025",2,5.5,Medium,High
+Describe Function Queue Scheduling mechanism.,Embedded Systems,6. Software architectures and Real Time Task Scheduling,Winter 2025,1,4.0,Medium,Low
+What is a Scheduler? Explain any one scheduling policies.,Embedded Systems,6. Software architectures and Real Time Task Scheduling,Winter 2022,1,3.0,Easy,Low
+Name all the RTOS task scheduling models. Describe any one in brief.,Embedded Systems,6. Software architectures and Real Time Task Scheduling,Winter 2022,1,3.0,Easy,Low
+Sketch and describe the block diagram and basic architecture of MSP430 and its registers.,Embedded Systems,7. MSP430 (Case Study),"Summer 2022, Winter 2022, Winter 2025",3,3.33,Medium,Medium
+Describe the low-power features and modes of MSP430 microcontrollers.,Embedded Systems,7. MSP430 (Case Study),"Winter 2021, Summer 2022, Summer 2024, Winter 2024, Winter 2025",5,4.2,Easy,High
+Sketch interfacing diagram and write C-code to count switch presses using interrupts with MSP430.,Embedded Systems,7. MSP430 (Case Study),Summer 2022,1,7.0,Hard,Low
+Describe the multiplexing scheme in MSP430 processor for the port pins.,Embedded Systems,7. MSP430 (Case Study),"Summer 2022, Winter 2022, Winter 2023",3,3.0,Medium,High
+Describe the clocking system and various sources of clock in MSP430 processor.,Embedded Systems,7. MSP430 (Case Study),"Winter 2021, Summer 2022, Winter 2022, Summer 2023, Summer 2024, Summer 2025, Winter 2025",7,3.86,Medium,High
+Describe MSP430 timer modes available for Timer-A and write a C-program to generate square wave on port pin P1.0 using Timer-A.,Embedded Systems,7. MSP430 (Case Study),"Summer 2022, Winter 2022, Winter 2022, Winter 2023",4,7.0,Hard,High
+Explain the function of Watchdog timer in MSP430 processor.,Embedded Systems,7. MSP430 (Case Study),"Summer 2023, Summer 2024",2,3.0,Easy,High
+"Describe reset conditions of MSP430: BOR, POR and PUC.",Embedded Systems,7. MSP430 (Case Study),"Summer 2023, Winter 2023",2,3.5,Medium,Medium
+Explain interrupt handling process in MSP430.,Embedded Systems,7. MSP430 (Case Study),Summer 2023,1,7.0,Medium,Low
+Explain how the timers of MSP430 can be configured for PWM generation.,Embedded Systems,7. MSP430 (Case Study),"Winter 2021, Summer 2023, Summer 2024",3,7.0,Medium,High
+List down various registers of MSP430 processor with their functions.,Embedded Systems,7. MSP430 (Case Study),Summer 2024,1,7.0,Medium,Low
+Describe MSP430 USCI module and its modes.,Embedded Systems,7. MSP430 (Case Study),"Winter 2023, Summer 2025",2,3.0,Medium,Medium
+Explain the special features associated with GPIO port pins in MSP430 other than simple digital input output port pin characteristics.,Embedded Systems,7. MSP430 (Case Study),"Winter 2022, Summer 2025",2,3.0,Medium,Medium
+Draw interfacing diagram to interface 8 LEDs with MSP430 and write C-code to turn them ON in ring counter fashion.,Embedded Systems,7. MSP430 (Case Study),"Winter 2023, Summer 2025",2,7.0,Medium,Medium
+Write a C code to display HELLO on common anode seven segment LED interfaced with GPIO pins of MSP430. Show necessary diagram.,Embedded Systems,7. MSP430 (Case Study),Winter 2021,1,7.0,Hard,Low
+MSP430 is having an orthogonal CPU architecture supported with RISC features. Justify the statement.,Embedded Systems,7. MSP430 (Case Study),"Summer 2023, Summer 2025",2,4.0,Medium,Medium
+"Enlist features of ADC10 block in MSP430, and explain why CPU temperature and power supply is converted in digital.",Embedded Systems,7. MSP430 (Case Study),Winter 2025,1,3.0,Medium,Low
+"Sketch interfacing diagram to interface one switch at P1.3 and two LEDs at P1.0 and P1.6 with MSP430 board, and write C-program to control them.",Embedded Systems,7. MSP430 (Case Study),Winter 2025,1,7.0,Hard,Low
+Write a MSP430 C-program to transmit “GTU EXAM” continuously using UART at 9600 baudrate. Assume SMCLK = 1MHz.,Embedded Systems,7. MSP430 (Case Study),Winter 2025,1,7.0,Hard,Low
+List the features of MSP430 microcontroller.,Embedded Systems,7. MSP430 (Case Study),Winter 2021,1,3.0,Easy,Low
+What are the key features of the MSP430 architecture?,Embedded Systems,7. MSP430 (Case Study),Winter 2024,1,3.0,Easy,Low

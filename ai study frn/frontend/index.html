@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Study Assistant - Smart question analysis, chapter identification, and difficulty level prediction using Machine Learning.">
+    <title>AI Study Assistant - Professional AI Dashboard</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Inline script to prevent theme flash on load -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" id="navLogoLink">
+                <img src="images/logo.png" alt="AI Study Assistant Logo" id="navLogoImg">
+                <span class="text-gradient">AI Study Assistant</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation" id="navbarTogglerBtn">
+                <span class="fa-solid fa-bars text-primary"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html" id="navHomeLink"><i class="fa-solid fa-house me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html" id="navAboutLink"><i class="fa-solid fa-circle-info me-1"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="history.html" id="navHistoryLink"><i class="fa-solid fa-clock-rotate-left me-1"></i> History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html" id="navContactLink"><i class="fa-solid fa-envelope me-1"></i> Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" title="Toggle Dark/Light Mode">
+                            <i class="fa-solid fa-moon" id="themeToggleIcon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container my-5">
+        
+        <!-- Hero Section -->
+        <section class="hero-section row align-items-center mb-5 fade-in" id="heroSection">
+            <div class="col-lg-6 text-lg-start text-center">
+                <h1 class="display-4 fw-bold mb-3 hero-title">AI Study Assistant</h1>
+                <p class="hero-subtitle">Smart AI-powered Question Analysis, Difficulty Prediction, and Key Concepts Extraction for Students and Educators.</p>
+                <div class="d-flex flex-wrap gap-3 hero-buttons">
+                    <a href="#predictionArea" class="btn btn-primary-grad ripple" id="heroStartBtn"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Start Prediction</a>
+                    <a href="about.html" class="btn btn-outline-custom" id="heroLearnBtn"><i class="fa-solid fa-book-open me-2"></i>Learn More</a>
+                </div>
+            </div>
+            <div class="col-lg-6 hero-image-wrapper">
+                <!-- Inline Modern Tech AI Illustration SVG -->
+                <svg class="hero-image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="100%" height="auto" id="heroSvgIllust">
+                    <defs>
+                        <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4f46e5" />
+                            <stop offset="100%" stop-color="#a855f7" />
+                        </linearGradient>
+                        <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="8" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                    </defs>
+                    <!-- Background aura -->
+                    <circle cx="250" cy="200" r="120" fill="url(#circleGrad)" opacity="0.15" filter="url(#glowEffect)" />
+                    <!-- Grid background element inside graphics -->
+                    <rect x="100" y="80" width="300" height="240" rx="15" fill="rgba(255, 255, 255, 0.03)" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1.5" />
+                    <!-- Connecting Nodes representing Neural Nets -->
+                    <path d="M150,150 L250,110 L350,150 L250,290 L150,150 M250,110 L250,290 M150,150 L350,150" stroke="rgba(124, 58, 237, 0.4)" stroke-width="2" stroke-dasharray="4,4" />
+                    <line x1="250" y1="110" x2="250" y2="200" stroke="#4f46e5" stroke-width="3" />
+                    <line x1="150" y1="150" x2="250" y2="200" stroke="#7c3aed" stroke-width="3" />
+                    <line x1="350" y1="150" x2="250" y2="200" stroke="#2563eb" stroke-width="3" />
+                    <line x1="250" y1="290" x2="250" y2="200" stroke="#a855f7" stroke-width="3" />
+                    
+                    <!-- Nodes Circles -->
+                    <circle cx="250" cy="200" r="24" fill="url(#circleGrad)" filter="url(#glowEffect)" />
+                    <circle cx="250" cy="110" r="14" fill="#4f46e5" />
+                    <circle cx="150" cy="150" r="14" fill="#7c3aed" />
+                    <circle cx="350" cy="150" r="14" fill="#2563eb" />
+                    <circle cx="250" cy="290" r="14" fill="#a855f7" />
+                    
+                    <!-- Floating Data Cards representing predictions -->
+                    <g transform="translate(310, 220)" filter="drop-shadow(0 4px 8px rgba(0,0,0,0.15))">
+                        <rect width="110" height="50" rx="8" fill="#1e293b" opacity="0.9" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                        <text x="15" y="22" fill="#34d399" font-family="'Outfit', sans-serif" font-size="11" font-weight="bold">DIFFICULTY</text>
+                        <text x="15" y="38" fill="#ffffff" font-family="'Inter', sans-serif" font-size="13" font-weight="bold">Medium</text>
+                    </g>
+                    <g transform="translate(80, 210)" filter="drop-shadow(0 4px 8px rgba(0,0,0,0.15))">
+                        <rect width="100" height="50" rx="8" fill="#1e293b" opacity="0.9" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                        <text x="15" y="22" fill="#60a5fa" font-family="'Outfit', sans-serif" font-size="11" font-weight="bold">ACCURACY</text>
+                        <text x="15" y="38" fill="#ffffff" font-family="'Inter', sans-serif" font-size="13" font-weight="bold">94.8%</text>
+                    </g>
+                    
+                    <!-- Inner icons inside nodes -->
+                    <text x="245" y="205" fill="#ffffff" font-family="FontAwesome" font-size="14">&#xf085;</text>
+                    <text x="245" y="114" fill="#ffffff" font-family="FontAwesome" font-size="11">&#xf129;</text>
+                    <text x="146" y="154" fill="#ffffff" font-family="FontAwesome" font-size="11">&#xf128;</text>
+                    <text x="345" y="154" fill="#ffffff" font-family="FontAwesome" font-size="11">&#xf02d;</text>
+                    <text x="246" y="294" fill="#ffffff" font-family="FontAwesome" font-size="11">&#xf00c;</text>
+                </svg>
+            </div>
+        </section>
+
+        <hr class="my-5 opacity-25">
+
+        <!-- Prediction Interface Area -->
+        <section id="predictionArea" class="row justify-content-center mb-5 slide-up">
+            <div class="col-lg-8">
+                <!-- Input Card -->
+                <div class="glass-card prediction-card mb-4" id="predictionInputCard">
+                    <h3 class="mb-3"><i class="fa-solid fa-circle-question text-primary me-2"></i>Question Difficulty Predictor</h3>
+                    <p class="text-secondary mb-4">Paste your textbook or exam technical question below. The model will determine the academic difficulty, extract core chapters, and suggest solutions.</p>
+                    
+                    <div class="mb-3 position-relative">
+                        <textarea class="form-control" id="questionTextarea" rows="4" maxlength="1000" placeholder="Enter your technical question here (e.g. Explain Microstrip Antenna and its feed techniques)..." aria-label="Technical Question Input"></textarea>
+                        <div class="counter-container">
+                            <span id="validationMsg" class="text-danger fw-medium opacity-0">Please enter a question (min. 10 characters).</span>
+                            <span><span id="charCounter" class="fw-bold">0</span> / 1000 characters</span>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <button type="button" class="btn btn-outline-secondary btn-control me-2 ripple" id="clearBtn"><i class="fa-solid fa-eraser me-2"></i>Clear</button>
+                            <button type="button" class="btn btn-primary-grad btn-control ripple" id="predictBtn"><i class="fa-solid fa-bolt me-2"></i>Predict Difficulty</button>
+                        </div>
+                        <div class="text-secondary small">
+                            <i class="fa-solid fa-server me-1"></i> API Mode: <span id="apiStatusBadge" class="badge bg-secondary">Checking...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div class="spinner-container" id="spinnerContainer">
+                    <div class="custom-spinner mb-3"></div>
+                    <p class="fw-medium text-gradient">Analyzing query syntax and predicting classification metadata...</p>
+                </div>
+
+                <!-- Result Card -->
+                <div class="glass-card result-card" id="resultCard">
+                    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                        <h3 class="mb-0"><i class="fa-solid fa-square-poll-vertical text-primary me-2"></i>Prediction Result</h3>
+                        <div>
+                            <span class="text-secondary me-2 small"><i class="fa-regular fa-clock me-1"></i>Processed in: <strong id="resTime" class="text-primary">--</strong></span>
+                            <span class="difficulty-badge" id="resDifficulty">Medium</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="result-item">
+                                <div class="result-label">Subject Domain</div>
+                                <div class="result-val" id="resSubject">--</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Identified Chapter</div>
+                                <div class="result-val" id="resChapter">--</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Target Topic</div>
+                                <div class="result-val" id="resTopic">--</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Question Type</div>
+                                <div class="result-val" id="resType">--</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="result-item">
+                                <div class="result-label">Key Concepts &amp; Keywords</div>
+                                <div class="result-val" id="resKeywords">--</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Confidence Score</div>
+                                <div class="result-val">
+                                    <div class="d-flex align-items-center justify-content-between mb-1">
+                                        <span id="resConfidenceVal" class="fw-bold">0%</span>
+                                    </div>
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill" id="resConfidenceBar"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-top border-secondary border-opacity-10">
+                        <h5 class="mb-2"><i class="fa-solid fa-lightbulb text-warning me-2"></i>Correct Answer Outline</h5>
+                        <p class="result-val" id="resAnswer">--</p>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-top border-secondary border-opacity-10">
+                        <h5 class="mb-2"><i class="fa-solid fa-gears text-success me-2"></i>Pedagogical Explanation</h5>
+                        <p class="result-val text-secondary" id="resExplanation">--</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics & Charts Dashboard -->
+        <section class="mb-5 slide-up" id="statsSection">
+            <h2 class="mb-4 text-center text-lg-start"><i class="fa-solid fa-chart-pie text-primary me-2"></i>Analytics Dashboard</h2>
+            
+            <!-- Quick Stats Cards Row -->
+            <div class="row g-4 mb-4">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="glass-card d-flex align-items-center justify-content-between h-100 py-3" id="statCardTotal">
+                        <div>
+                            <p class="text-secondary mb-1 small fw-semibold stat-card-title">Total Questions</p>
+                            <h3 class="mb-0 fw-bold stat-card-value" id="statTotal">0</h3>
+                        </div>
+                        <i class="fa-solid fa-folder-open stat-icon"></i>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="glass-card d-flex align-items-center justify-content-between h-100 py-3" id="statCardSession">
+                        <div>
+                            <p class="text-secondary mb-1 small fw-semibold stat-card-title">Session Predictions</p>
+                            <h3 class="mb-0 fw-bold stat-card-value" id="statSession">0</h3>
+                        </div>
+                        <i class="fa-solid fa-calculator stat-icon"></i>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="glass-card d-flex align-items-center justify-content-between h-100 py-3" id="statCardAccuracy">
+                        <div>
+                            <p class="text-secondary mb-1 small fw-semibold stat-card-title">Average Confidence</p>
+                            <h3 class="mb-0 fw-bold stat-card-value" id="statAccuracy">0%</h3>
+                        </div>
+                        <i class="fa-solid fa-circle-check stat-icon"></i>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="glass-card d-flex align-items-center justify-content-between h-100 py-3" id="statCardDifficulty">
+                        <div>
+                            <p class="text-secondary mb-1 small fw-semibold stat-card-title">Most Predicted Difficulty</p>
+                            <h3 class="mb-0 fw-bold stat-card-value" id="statDifficulty">N/A</h3>
+                        </div>
+                        <i class="fa-solid fa-gauge-high stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="glass-card h-100" id="pieChartCard">
+                        <h4 class="mb-3 text-center"><i class="fa-solid fa-chart-pie text-accent me-2"></i>Difficulty Distribution</h4>
+                        <div class="chart-wrapper">
+                            <canvas id="difficultyPieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="glass-card h-100" id="barChartCard">
+                        <h4 class="mb-3 text-center"><i class="fa-solid fa-chart-column text-accent-blue me-2"></i>Predictions by Subject</h4>
+                        <div class="chart-wrapper">
+                            <canvas id="subjectBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Log Section -->
+        <section class="mb-5 slide-up" id="historySection">
+            <div class="glass-card" id="historyTableCard">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                    <div>
+                        <h3 class="mb-1"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Prediction History</h3>
+                        <p class="text-secondary mb-0 small">Browse, search, and manage historical predictions logged locally in this session.</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-success btn-sm ripple" id="downloadCsvBtn" disabled>
+                            <i class="fa-solid fa-file-csv me-2"></i>Download CSV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search and Swipe Hint -->
+                <div class="row mb-3 align-items-center">
+                    <div class="col-md-6 mb-2 mb-md-0">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchInput" placeholder="Search by question text or subject domain..." aria-label="Search History">
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <span class="table-scroll-hint mb-0"><i class="fa-solid fa-left-right me-1"></i>Swipe table horizontally to view all fields</span>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="table-custom-responsive">
+                    <table class="table table-custom table-hover" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 45%;">Question</th>
+                                <th style="width: 15%;">Difficulty</th>
+                                <th style="width: 15%;">Subject</th>
+                                <th style="width: 15%;">Date</th>
+                                <th style="width: 10%;" class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="5" class="text-center text-secondary py-4">
+                                    <i class="fa-solid fa-database me-2 fs-5"></i>No questions analyzed yet. Perform a prediction above.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scroll To Top Button -->
+    <button class="scroll-to-top" id="scrollTopBtn" title="Scroll To Top" aria-label="Scroll to Top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Bootstrap Toasts Containers (Notification system) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="appToast" class="toast custom-toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="fa-solid fa-circle-info text-primary me-2" id="toastIcon"></i>
+                <strong class="me-auto" id="toastTitle">System Alert</strong>
+                <small class="text-secondary">Just now</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close" id="toastCloseBtn"></button>
+            </div>
+            <div class="toast-body" id="toastBody">
+                Toast notification body text.
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-6 text-center text-md-start">
+                    <h5>AI Study Assistant</h5>
+                    <p class="mb-0 text-secondary" style="max-width: 450px;">
+                        A professional machine learning dashboard developed as a practical study helper. The platform analyzes complex technical texts, returns difficulty ratings, extracts chapters, and maps solutions instantly.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <h5>Connect With Me</h5>
+                    <p class="small text-secondary mb-3">Portfolio, code repositories, and engineering updates.</p>
+                    <div class="social-links d-flex justify-content-center justify-content-md-end mb-3">
+                        <a href="https://github.com" target="_blank" aria-label="GitHub Developer Profile" id="gitHubLink"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn Professional Profile" id="linkedInLink"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="mailto:contact@aistudyassistant.com" aria-label="Contact Email" id="emailLink"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-3 opacity-10">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    <span class="small text-secondary">&copy; 2026 AI Study Assistant Project. All rights reserved.</span>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <span class="small text-secondary">Designed for Final Year Engineering Portfolio.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Core Application Logic Script -->
+    <script src="js/app.js"></script>
+</body>
+</html>

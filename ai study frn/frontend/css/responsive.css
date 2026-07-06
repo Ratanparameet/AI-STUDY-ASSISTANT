@@ -1,0 +1,172 @@
+/*
+ * AI Study Assistant - Responsiveness Overrides
+ * Handles layout sizing, column adjustments, grids, and card adaptations for different screens.
+ */
+
+/* Extra Large Screens */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1320px;
+    }
+}
+
+/* Tablets and Laptop Screens (under 992px) */
+@media (max-width: 991.98px) {
+    .hero-section {
+        padding: 50px 0 40px 0;
+        text-align: center;
+    }
+
+    .hero-image-wrapper {
+        margin-top: 40px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .navbar-custom {
+        padding: 10px 0;
+    }
+
+    .nav-link {
+        margin: 4px 0;
+        padding: 10px 15px !important;
+    }
+
+    .navbar-collapse {
+        background: var(--card-bg);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        margin-top: 10px;
+        padding: 15px;
+        box-shadow: 0 10px 25px var(--shadow-color);
+    }
+}
+
+/* Mobile Screens (under 768px) */
+@media (max-width: 767.98px) {
+    .hero-section {
+        padding: 40px 0 30px 0;
+    }
+
+    .hero-title {
+        font-size: 2.2rem !important;
+    }
+
+    .hero-subtitle {
+        font-size: 1.05rem;
+        margin-bottom: 20px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        margin-right: 0 !important;
+    }
+
+    .glass-card {
+        padding: 18px;
+    }
+
+    .chart-wrapper {
+        height: 220px;
+    }
+
+    /* History table responsive enhancements */
+    .table-custom th, .table-custom td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+
+    .table-custom-responsive {
+        border: none;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Add dynamic message to notify user that table scroll exists on mobile */
+    .table-scroll-hint {
+        display: block !important;
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        text-align: right;
+        margin-bottom: 6px;
+    }
+
+    .page-header {
+        padding: 40px 0 20px 0;
+    }
+
+    .page-header h1 {
+        font-size: 2rem !important;
+    }
+
+    .scroll-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    footer {
+        padding: 30px 0 15px 0;
+        text-align: center;
+    }
+
+    footer .col-md-6 {
+        margin-bottom: 20px;
+    }
+
+    footer .social-links {
+        justify-content: center;
+        display: flex;
+        margin-top: 10px;
+    }
+}
+
+/* Small Mobile Screens (under 576px) */
+@media (max-width: 575.98px) {
+    .hero-title {
+        font-size: 1.8rem !important;
+    }
+
+    .prediction-card textarea {
+        font-size: 0.95rem;
+        padding: 12px;
+    }
+
+    .btn-control {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .btn-control:last-child {
+        margin-bottom: 0;
+    }
+
+    .difficulty-badge {
+        padding: 4px 10px;
+        font-size: 0.8rem;
+    }
+
+    .stat-card-title {
+        font-size: 0.85rem !important;
+    }
+
+    .stat-card-value {
+        font-size: 1.4rem !important;
+    }
+}
+
+/* Helper display class for swipe hint */
+.table-scroll-hint {
+    display: none;
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Study Assistant History - Inspect, filter, download, and review previous technical predictions.">
+    <title>Prediction History - AI Study Assistant</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Inline script to prevent theme flash on load -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" id="navLogoLink">
+                <img src="images/logo.png" alt="AI Study Assistant Logo" id="navLogoImg">
+                <span class="text-gradient">AI Study Assistant</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation" id="navbarTogglerBtn">
+                <span class="fa-solid fa-bars text-primary"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html" id="navHomeLink"><i class="fa-solid fa-house me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html" id="navAboutLink"><i class="fa-solid fa-circle-info me-1"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="history.html" id="navHistoryLink"><i class="fa-solid fa-clock-rotate-left me-1"></i> History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html" id="navContactLink"><i class="fa-solid fa-envelope me-1"></i> Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" title="Toggle Dark/Light Mode">
+                            <i class="fa-solid fa-moon" id="themeToggleIcon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container my-5 fade-in">
+        
+        <!-- Page Header -->
+        <header class="page-header mb-4">
+            <h1 class="display-5 fw-bold mb-2">Logs Catalog</h1>
+            <p class="text-secondary lead mx-auto" style="max-width: 700px;">Review, filter, and export the complete archives of technical questions analyzed by the AI model.</p>
+        </header>
+
+        <!-- Filters Section -->
+        <section class="glass-card mb-4" id="historyFiltersCard">
+            <h4 class="mb-3"><i class="fa-solid fa-filter text-primary me-2"></i>Filter Logs</h4>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold text-secondary" for="filterSearch">Search Text</label>
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="filterSearch" placeholder="Search questions..." aria-label="Search Questions">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold text-secondary" for="filterDifficulty">Difficulty</label>
+                    <select class="form-select bg-transparent text-primary-color border-secondary border-opacity-20" id="filterDifficulty" style="border-radius: 8px; height: 43px;">
+                        <option value="all">All Difficulties</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold text-secondary" for="filterSubject">Subject Area</label>
+                    <select class="form-select bg-transparent text-primary-color border-secondary border-opacity-20" id="filterSubject" style="border-radius: 8px; height: 43px;">
+                        <option value="all">All Subjects</option>
+                        <!-- Subjects will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end justify-content-end">
+                    <button type="button" class="btn btn-outline-secondary w-100" id="resetFiltersBtn" style="height: 43px; border-radius: 8px;">
+                        <i class="fa-solid fa-rotate-right me-1"></i>Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Logs Content -->
+        <section id="historyViewSection">
+            <div class="glass-card" id="historyPanelCard">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                    <div>
+                        <h4 class="mb-1"><i class="fa-solid fa-database text-primary me-2"></i>History Records</h4>
+                        <p class="text-secondary mb-0 small">Click on any question row to expand and review complete model responses, explanations and outputs.</p>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button type="button" class="btn btn-outline-success btn-sm ripple" id="fullDownloadCsvBtn" disabled>
+                            <i class="fa-solid fa-file-csv me-1"></i>Export CSV
+                        </button>
+                        <button type="button" class="btn btn-outline-info btn-sm ripple" id="fullDownloadJsonBtn" disabled>
+                            <i class="fa-solid fa-file-code me-1"></i>Export JSON
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm ripple" id="clearAllBtn" disabled>
+                            <i class="fa-solid fa-trash-can me-1"></i>Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="table-custom-responsive">
+                    <table class="table table-custom table-hover" id="fullHistoryTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 5%;"></th>
+                                <th style="width: 45%;">Question</th>
+                                <th style="width: 15%;">Difficulty</th>
+                                <th style="width: 15%;">Subject</th>
+                                <th style="width: 15%;">Date</th>
+                                <th style="width: 5%;" class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fullHistoryTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center text-secondary py-4">
+                                    <i class="fa-solid fa-database me-2 fs-5"></i>No logs available. Perform predictions on the main page.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scroll To Top Button -->
+    <button class="scroll-to-top" id="scrollTopBtn" title="Scroll To Top" aria-label="Scroll to Top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Clear Confirmation Modal -->
+    <div class="modal fade" id="clearConfirmModal" tabindex="-1" aria-labelledby="clearConfirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card p-0 border-0 shadow-lg" style="overflow: hidden;">
+                <div class="modal-header border-bottom border-secondary border-opacity-10 p-4">
+                    <h5 class="modal-title" id="clearConfirmModalLabel"><i class="fa-solid fa-triangle-exclamation text-danger me-2"></i>Clear All History?</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="modalCloseBtn"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="mb-0 text-secondary">
+                        Are you sure you want to permanently delete all prediction logs in this session? This action is irreversible.
+                    </p>
+                </div>
+                <div class="modal-footer border-top border-secondary border-opacity-10 p-4">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="modalCancelBtn">Cancel</button>
+                    <button type="button" class="btn btn-danger ripple" id="confirmClearBtn">Yes, Delete All</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Toasts Containers (Notification system) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="appToast" class="toast custom-toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="fa-solid fa-circle-info text-primary me-2" id="toastIcon"></i>
+                <strong class="me-auto" id="toastTitle">System Alert</strong>
+                <small class="text-secondary">Just now</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close" id="toastCloseBtn"></button>
+            </div>
+            <div class="toast-body" id="toastBody">
+                Toast notification body text.
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-6 text-center text-md-start">
+                    <h5>AI Study Assistant</h5>
+                    <p class="mb-0 text-secondary" style="max-width: 450px;">
+                        A professional machine learning dashboard developed as a practical study helper. The platform analyzes complex technical texts, returns difficulty ratings, extracts chapters, and maps solutions instantly.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <h5>Connect With Me</h5>
+                    <p class="small text-secondary mb-3">Portfolio, code repositories, and engineering updates.</p>
+                    <div class="social-links d-flex justify-content-center justify-content-md-end mb-3">
+                        <a href="https://github.com" target="_blank" aria-label="GitHub Developer Profile" id="gitHubLink"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn Professional Profile" id="linkedInLink"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="mailto:contact@aistudyassistant.com" aria-label="Contact Email" id="emailLink"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-3 opacity-10">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    <span class="small text-secondary">&copy; 2026 AI Study Assistant Project. All rights reserved.</span>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <span class="small text-secondary">Designed for Final Year Engineering Portfolio.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Core Application Logic Script -->
+    <script src="js/app.js"></script>
+</body>
+</html>

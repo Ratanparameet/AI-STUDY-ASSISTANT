@@ -1,0 +1,587 @@
+[
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Descriptive",
+    "difficulty": "Medium",
+    "question": "Provide a comprehensive explanation of the operational flow within a Direct Memory Access controller when transferring data from a peripheral to memory.",
+    "answer": "A Direct Memory Access (DMA) controller bypasses the CPU to speed up transfers. First, the peripheral asserts a DMA request (DREQ). The DMAC receives this and sends a hold request (HRQ) to the CPU. Once the CPU finishes its current bus cycle, it releases control of the address, data, and control buses and acknowledges the request via hold acknowledge (HLDA). The DMAC then takes command of the system buses, places the destination memory address on the address bus, and asserts the read/write control lines. Data moves directly from the peripheral to the memory location. After the block transfer terminates, the DMAC releases HRQ, returning bus control to the CPU, and asserts an interrupt to notify the processor of completion.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "DMA controller",
+      "bus master",
+      "hold request",
+      "hold acknowledge",
+      "data transfer"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Short-Answer",
+    "difficulty": "Easy",
+    "question": "What is the primary role of a Direct Memory Access controller in an embedded processor design?",
+    "answer": "The primary role of a DMA controller is to perform high-speed data transfers between memory and I/O devices or between memory locations directly, without routing the data through the CPU. This frees up CPU cycles to perform other computational tasks.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "DMA controller",
+      "CPU offloading",
+      "high-speed transfer",
+      "bus control"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Viva",
+    "difficulty": "Medium",
+    "question": "Explain the difference between cycle stealing mode and burst mode in DMA transfers.",
+    "answer": "In burst mode, once the DMA controller gains control of the buses, it retains them until the entire block of data is transferred. This is fast but blocks the CPU entirely. In cycle stealing mode, the DMAC interleaves its transfers with the CPU, taking control of the bus for only a single clock cycle at a time. This allows the CPU to continue running code, though at a slightly slower pace.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "cycle stealing",
+      "burst mode",
+      "bus access",
+      "interleaving"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Interview",
+    "difficulty": "Hard",
+    "question": "How would you handle a scenario where a DMA transfer causes a cache coherency conflict in a system with cache memory enabled?",
+    "answer": "When DMA writes directly to main memory, the CPU cache might still hold stale data. To resolve this cache coherency issue, one can: 1. Use a hardware cache coherency protocol (bus snooping). 2. Configure the memory buffer used for DMA as non-cacheable. 3. Manually invalidate the cache lines mapping to the DMA destination buffer before the CPU reads the data, or flush the cache before a DMA write to memory.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "cache coherency",
+      "bus snooping",
+      "non-cacheable",
+      "cache invalidation",
+      "cache flush"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Conceptual",
+    "difficulty": "Medium",
+    "question": "Why is DMA preferred over programmed I/O (polling or interrupt-driven) for transferring blocks of data from an ADC to memory?",
+    "answer": "Programmed I/O requires the CPU to execute instructions (like read, store, increment index, compare) for every single sample, creating massive overhead and latency. DMA needs CPU intervention only at the beginning (configuration) and end (completion interrupt) of the block transfer, letting the hardware stream samples directly to memory at maximum bandwidth.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "programmed I/O",
+      "polling",
+      "interrupt-driven",
+      "CPU overhead",
+      "bandwidth"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Application-based",
+    "difficulty": "Hard",
+    "question": "A system needs to acquire sensor data from an SPI ADC at 1 MSps and store it in RAM. Explain how to configure the MCU peripherals to achieve this without CPU intervention during the transfer.",
+    "answer": "Configure a hardware timer to trigger SPI transfers at a fixed rate of 1 MHz. Connect the SPI receive register as the DMA source address and a RAM buffer as the destination address. Configure the DMA controller in circular mode to write incoming bytes sequentially, incrementing the destination pointer after each transfer. When the buffer is half-full or full, the DMA engine fires a transfer-complete interrupt, signaling the CPU to process the block.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "SPI ADC",
+      "hardware timer",
+      "circular DMA",
+      "destination pointer",
+      "buffer"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Numerical",
+    "difficulty": "Medium",
+    "question": "Calculate the CPU bandwidth saved (in percentage) if a DMA controller is used to transfer 10,000 bytes from a UART peripheral to RAM. Assume each byte takes 20 CPU cycles to process in interrupt-driven I/O, whereas DMA setup takes 50 cycles and the completion interrupt takes 100 cycles.",
+    "answer": "With interrupt-driven I/O, total CPU cycles = 10,000 bytes * 20 cycles/byte = 200,000 cycles. With DMA, total CPU cycles = 50 (setup) + 100 (completion) = 150 cycles. Cycles saved = 200,000 - 150 = 199,850 cycles. Percentage bandwidth saved = (199,850 / 200,000) * 100% = 99.925%.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "CPU cycles",
+      "bandwidth calculation",
+      "interrupt overhead",
+      "DMA setup"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Real-world Scenario",
+    "difficulty": "Hard",
+    "question": "In an automotive safety system (e.g., ADAS camera streaming), the video frames are dropped because the CPU is busy processing sensor inputs. How does introducing a multi-channel DMA controller resolve this bottlenecks?",
+    "answer": "By assigning separate DMA channels to the camera interface (e.g., MIPI CSI) and sensor interfaces (SPI/I2C), the video frames and sensor readings are streamed directly to RAM buffers concurrently without CPU intervention. The CPU is only interrupted once a full frame or a complete sensor packet is ready, ensuring no data loss occurs even when the CPU is running complex control algorithms.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "ADAS camera",
+      "multi-channel DMA",
+      "concurrency",
+      "frame drop",
+      "sensor streaming"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "MCQ",
+    "difficulty": "Easy",
+    "question": "Which of the following signals is asserted by the CPU to indicate it has relinquished the system buses for DMA?",
+    "answer": "",
+    "options": [
+      "HRQ (Hold Request)",
+      "HLDA (Hold Acknowledge)",
+      "DREQ (DMA Request)",
+      "DACK (DMA Acknowledge)"
+    ],
+    "correct_option": "HLDA (Hold Acknowledge)",
+    "keywords": [
+      "HLDA",
+      "bus control",
+      "CPU handshake"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "True/False",
+    "difficulty": "Easy",
+    "question": "A DMA controller must always wait for the CPU to complete its entire program execution before it can start a transfer.",
+    "answer": "False. The DMA controller only waits for the CPU to complete its current machine cycle (or instruction cycle depending on the architecture) and release the bus, not the entire program.",
+    "options": [],
+    "correct_option": "False",
+    "keywords": [
+      "bus cycle",
+      "CPU wait",
+      "hardware execution"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Fill-in-the-blank",
+    "difficulty": "Medium",
+    "question": "The DMA transfer mode where the controller releases the bus back to the CPU after transferring a single byte is known as ________.",
+    "answer": "cycle stealing",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "cycle stealing",
+      "bus allocation"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Flashcard",
+    "difficulty": "Easy",
+    "question": "What is DACK in DMA handshaking?",
+    "answer": "DACK (DMA Acknowledge) is the signal sent by the DMA controller to the peripheral device to inform it that the bus is acquired and data transfer is about to begin.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "DACK",
+      "handshake",
+      "peripheral acknowledge"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Definition",
+    "difficulty": "Easy",
+    "question": "Define 'Bus Mastership' in the context of system controllers.",
+    "answer": "Bus Mastership refers to the capability of a system module (like a CPU or a DMA controller) to initiate data transfer operations on the shared system bus by controlling the address, data, and control lines at any given time.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "bus mastership",
+      "data transfer",
+      "control lines"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Compare-and-contrast",
+    "difficulty": "Medium",
+    "question": "Contrast Programmed I/O with Direct Memory Access in terms of CPU utilization and throughput.",
+    "answer": "Programmed I/O keeps the CPU constantly occupied with copying registers and checking flags, resulting in high CPU utilization and low throughput for block transfers. Direct Memory Access utilizes hardware to drive system buses directly, keeping CPU utilization near zero during the transfer and yielding maximum hardware throughput.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "programmed I/O",
+      "direct memory access",
+      "CPU utilization",
+      "throughput"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Advantages/Disadvantages",
+    "difficulty": "Medium",
+    "question": "What are the primary advantage and disadvantage of DMA block transfer mode (Burst Mode)?",
+    "answer": "The primary advantage of burst mode is maximum possible data transfer speed, as the system bus is continuously dedicated to the transfer. The main disadvantage is bus starvation for the CPU; because the CPU is locked out of the bus for the entire block duration, its instruction execution is halted if it needs to access external memory.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "burst mode",
+      "throughput",
+      "bus starvation",
+      "CPU lockout"
+    ]
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "3. Device Drivers and Interrupt Services Mechanism",
+    "topic": "Direct Memory Access (DMA)",
+    "question_type": "Why/How",
+    "difficulty": "Medium",
+    "question": "How does a scatter-gather DMA controller improve memory utilization compared to a block DMA controller?",
+    "answer": "A block DMA controller requires data to be located in a single contiguous memory block. A scatter-gather DMA controller can read or write data to/from multiple non-contiguous memory regions. It achieves this by reading a linked list of buffer descriptors (containing address and length) directly from memory, configuring itself dynamically for each segment without CPU intervention.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "scatter-gather",
+      "contiguous buffer",
+      "buffer descriptors",
+      "linked list"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Descriptive",
+    "difficulty": "Medium",
+    "question": "Derive the Friis transmission equation and explain the physical meaning of every term under free-space propagation conditions.",
+    "answer": "The Friis Transmission Formula relates the power received (Pr) to the power transmitted (Pt). Consider a transmitting antenna radiating Pt isotropically. The power density at a distance R is S = Pt / (4 * pi * R^2). For a directive antenna with gain Gt, the power density becomes S = Pt * Gt / (4 * pi * R^2). The receiving antenna collects this power using its effective aperture Ae. Thus, Pr = S * Ae. Since the effective aperture is related to the receiver gain Gr by Ae = (lambda^2 * Gr) / (4 * pi), substituting Ae yields Pr = Pt * Gt * Gr * (lambda / (4 * pi * R))^2. Here, Gt and Gr are the gains, lambda is the wavelength, R is the distance, and the factor (lambda / (4 * pi * R))^2 represents the free-space path loss.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "Friis formula",
+      "free-space path loss",
+      "effective aperture",
+      "antenna gain",
+      "power density"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Short-Answer",
+    "difficulty": "Easy",
+    "question": "What is the primary assumption made in the derivation of the Friis transmission formula?",
+    "answer": "The primary assumptions are that the antennas are located in the far-field region of each other, the propagation medium is free space (lossless, no reflections/obstructions), and the antennas are co-polarized and impedance-matched.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "far-field",
+      "free space",
+      "co-polarized",
+      "impedance matching"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Viva",
+    "difficulty": "Medium",
+    "question": "How does doubling the operating frequency affect the received power according to Friis formula, keeping all other parameters constant?",
+    "answer": "Doubling the frequency halves the wavelength (lambda = c/f). Since the received power is directly proportional to lambda^2, halving lambda reduces the received power by a factor of 4 (or 6 dB decrease), assuming the gains Gt and Gr remain constant.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "frequency dependency",
+      "wavelength",
+      "path loss",
+      "decibel scaling"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Interview",
+    "difficulty": "Hard",
+    "question": "In a real-world link budget calculation, why does the calculated received power differ from the value predicted by the Friis equation?",
+    "answer": "The Friis equation assumes ideal free-space conditions. Real links experience additional losses, including: 1. Atmospheric absorption and rain attenuation. 2. Multipath propagation and ground reflections. 3. Polarization mismatch between antennas. 4. Impedance mismatch (reflection loss at feed points). 5. Obstruction losses (diffraction over obstacles).",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "link budget",
+      "multipath fading",
+      "polarization mismatch",
+      "reflection loss",
+      "attenuation"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Conceptual",
+    "difficulty": "Medium",
+    "question": "Why is the path loss term in the Friis formula inversely proportional to the square of the distance?",
+    "answer": "Because the radiated electromagnetic wave expands spherically as it travels away from the source. The surface area of a sphere of radius R is 4 * pi * R^2. Since power is conserved, the power density must decrease inversely with the area of this expanding sphere (1/R^2).",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "spherical expansion",
+      "power conservation",
+      "path loss",
+      "inverse square law"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Application-based",
+    "difficulty": "Hard",
+    "question": "Design a satellite link budget strategy to offset the severe path loss encountered at Ka-band (30 GHz) relative to L-band (1.5 GHz).",
+    "answer": "At 30 GHz, wavelength is 20 times smaller than at 1.5 GHz, yielding 26 dB higher path loss. To offset this: 1. Use high-gain directional dish antennas (apertures can be kept compact at 30 GHz). 2. Increase transmitter output power. 3. Use low-noise amplifiers (LNAs) at the receiver. 4. Implement adaptive coding and modulation to combat rain fade.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "Ka-band",
+      "rain fade",
+      "dish antenna",
+      "LNA",
+      "link budget"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Numerical",
+    "difficulty": "Hard",
+    "question": "A transmitter outputs 10 W at 2.4 GHz. The transmitter antenna gain is 15 dBi, and the receiver antenna gain is 10 dBi. If the distance between them is 5 km, calculate the received power in dBm. (Take speed of light c = 3 * 10^8 m/s).",
+    "answer": "Wavelength lambda = c/f = (3*10^8)/(2.4*10^9) = 0.125 m. Pt = 10 W = 40 dBm. Gt = 15 dBi. Gr = 10 dBi. Path Loss (PL) in dB = 20 * log10((4 * pi * R) / lambda) = 20 * log10((4 * 3.1416 * 5000) / 0.125) = 20 * log10(502654.8) = 20 * 5.701 = 114 dB. Received power Pr (dBm) = Pt (dBm) + Gt (dBi) + Gr (dBi) - PL (dB) = 40 + 15 + 10 - 114 = -49 dBm.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "wavelength calculation",
+      "path loss calculation",
+      "dBm conversion",
+      "decibel math"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Real-world Scenario",
+    "difficulty": "Hard",
+    "question": "An IoT node transmitting at 868 MHz in a rural field has a stable line-of-sight link. A new metal warehouse is built directly in the path of the link. How do you reformulate the link budget since the Friis formula is no longer directly applicable?",
+    "answer": "Since the direct line-of-sight path is blocked, the Friis formula cannot be used alone. We must model the link using knife-edge diffraction loss over the warehouse roof, or account for reflection paths off neighboring structures. The path loss becomes PL = PL_free_space + Loss_diffraction. The diffraction loss is calculated using the Fresnel-Kirchhoff diffraction parameter based on the height of the warehouse relative to the direct line-of-sight path.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "diffraction loss",
+      "Fresnel zone",
+      "link obstruction",
+      "non-line-of-sight",
+      "IoT"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "MCQ",
+    "difficulty": "Easy",
+    "question": "How is the received power related to the distance (R) between the antennas in the Friis transmission formula?",
+    "answer": "",
+    "options": [
+      "Proportional to R",
+      "Inversely proportional to R",
+      "Proportional to R^2",
+      "Inversely proportional to R^2"
+    ],
+    "correct_option": "Inversely proportional to R^2",
+    "keywords": [
+      "distance",
+      "inverse square law",
+      "propagation"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "True/False",
+    "difficulty": "Easy",
+    "question": "The Friis transmission formula accounts for polarization alignment of the transmitting and receiving antennas.",
+    "answer": "False. The basic Friis equation assumes perfect polarization match. A polarization mismatch loss factor (PLF) must be added if the polarizations do not align.",
+    "options": [],
+    "correct_option": "False",
+    "keywords": [
+      "polarization loss factor",
+      "ideal assumptions"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Fill-in-the-blank",
+    "difficulty": "Medium",
+    "question": "According to the Friis formula, path loss increases by ________ dB when the distance between transmitter and receiver is doubled.",
+    "answer": "6",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "decibel change",
+      "distance scaling",
+      "logarithmic scale"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Flashcard",
+    "difficulty": "Easy",
+    "question": "Write the Friis transmission formula in its linear form.",
+    "answer": "Pr = Pt * Gt * Gr * (lambda / (4 * pi * R))^2",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "formula",
+      "linear equations"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Definition",
+    "difficulty": "Easy",
+    "question": "Define 'Free-Space Path Loss' (FSPL).",
+    "answer": "Free-Space Path Loss is the attenuation of an electromagnetic signal that occurs as it propagates through a lossless, straight-line path in free space, caused solely by the spherical spreading of the wavefront.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "free-space path loss",
+      "wavefront spreading",
+      "attenuation"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Compare-and-contrast",
+    "difficulty": "Medium",
+    "question": "Contrast Friis transmission equation with Radar range equation in terms of distance dependencies.",
+    "answer": "The Friis transmission equation models one-way propagation, where received power decreases as 1/R^2. The Radar range equation models two-way propagation (from transmitter to target and back to receiver), resulting in received power decreasing as 1/R^4 due to the target scattering the energy in all directions.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "one-way path",
+      "two-way path",
+      "distance dependence",
+      "radar equation"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Advantages/Disadvantages",
+    "difficulty": "Medium",
+    "question": "What is the limitation of using the Friis transmission formula in indoor office environments?",
+    "answer": "The main limitation is that the formula completely ignores multipath effects, wall reflections, and non-line-of-sight propagation, which are dominant in indoor offices. Using Friis in such environments leads to severe underestimation of path loss and link failures.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "multipath",
+      "indoor propagation",
+      "limitations",
+      "non-line-of-sight"
+    ]
+  },
+  {
+    "subject": "Antennas and Propagation",
+    "chapter": "3. Antenna parameters and definitions",
+    "topic": "Friis Transmission Formula",
+    "question_type": "Why/How",
+    "difficulty": "Medium",
+    "question": "How can polarization loss factor (PLF) be integrated into the Friis transmission formula?",
+    "answer": "Polarization loss factor is integrated by multiplying the linear form of the Friis equation by PLF (which ranges from 0 to 1), where PLF = |cos(theta)|^2 and theta is the angle between the polarization vectors of the transmitting and receiving antennas. Pr = Pt * Gt * Gr * (lambda / (4 * pi * R))^2 * PLF.",
+    "options": [],
+    "correct_option": "",
+    "keywords": [
+      "polarization match",
+      "factor multiplication",
+      "vector projection"
+    ]
+  },
+  {
+    "subject": "Antennas",
+    "chapter": "Microstrip Antenna",
+    "topic": "Patch Antenna",
+    "question_type": "Theory",
+    "difficulty": "Medium",
+    "question": "Explain Microstrip Antenna",
+    "answer": "A Microstrip Antenna (commonly known as a patch antenna) consists of a radiating patch on one side of a dielectric substrate, with a continuous ground plane on the opposite side. The radiating patch is typically made of a conducting material like copper or gold and can take various shapes, with rectangular and circular shapes being the most common. Excitation is provided via feeding lines (such as microstrip line, coaxial probe, aperture coupling, or proximity coupling). Radiation is generated by the fringing fields between the edges of the patch and the ground plane. Microstrip antennas are highly popular in modern wireless communication systems (GPS, mobile devices, aircraft) due to their low profile, low manufacturing cost, lightweight, and ease of integration with printed circuits, although they typically suffer from narrow bandwidth and lower efficiency.",
+    "options": [],
+    "correct_option": "",
+    "keywords": "patch antenna, substrate"
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "1. Introduction to Embedded Systems",
+    "topic": "Introduction",
+    "question_type": "Theory",
+    "difficulty": "Easy",
+    "question": "Define and classify embedded systems, and list examples of such systems.",
+    "answer": "An Embedded System is a microcontroller or microprocessor-based, software-driven, reliable, real-time control system designed to perform a specific, dedicated task. It is classified into: 1. Small Scale (8/16-bit microcontrollers, simple software), 2. Medium Scale (16/32-bit processors, RTOS, complex code), and 3. Sophisticated/Large Scale (multi-core processors, highly complex hardware/software). Examples include washing machines, anti-lock braking systems (ABS), smart thermostats, and pacemakers.",
+    "options": [],
+    "correct_option": "",
+    "keywords": "embedded systems, microcontroller, classification, real-time"
+  },
+  {
+    "subject": "Embedded Systems",
+    "chapter": "4. Inter-process Communication",
+    "topic": "Binary Semaphore vs Mutex",
+    "question_type": "Comparison",
+    "difficulty": "Easy",
+    "question": "Differentiate between Binary Semaphore and Mutex.",
+    "answer": "A Mutex is a locking mechanism used to synchronize access to a resource. It is owned by the thread that locks it and must be unlocked by the same thread (strict ownership). It supports priority inheritance to prevent priority inversion. A Binary Semaphore is a signaling mechanism (state 0 or 1) used for synchronizing tasks. It has no ownership concept, meaning any task can signal (release) or wait on it, and it does not prevent priority inversion.",
+    "options": [],
+    "correct_option": "",
+    "keywords": "mutex, semaphore, locking, signaling, priority inheritance"
+  }
+]
